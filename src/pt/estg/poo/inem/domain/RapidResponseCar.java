@@ -1,67 +1,33 @@
 package pt.estg.poo.inem.domain;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 public class RapidResponseCar extends AppVehicle {
-    //Atributos
-    private String licensePlate; //Matricula
-    private boolean advancedDefilibrator;
+    private String licensePlate;
+    private boolean hasAdvancedDefibrillator;
 
-    //Construtor
-    public RapidResponseCar(String manufacturer, LocalDateTime incorporationDate, LocalDateTime lastInspectionDate, LocalDateTime nextInspectionDate, double weight, double maxSpeed, String registrationTailNumber, int maxFlightAltitude, int rotorCount, String licensePlate, boolean advancedDefilibrator){
-        super(manufacturer, incorporationDate, lastInspectionDate, nextInspectionDate, weight, maxSpeed);
+    public RapidResponseCar(String manufacturer, LocalDate incorporationDate, double maxSpeed, LocalDate lastInspectionDate, LocalDate nextInspectionDate, double weight, boolean isOperational, String licensePlate, boolean hasAdvancedDefibrillator) {
+        super(manufacturer, incorporationDate, maxSpeed, lastInspectionDate, nextInspectionDate, weight, isOperational);
         this.licensePlate = licensePlate;
-        this.advancedDefilibrator = advancedDefilibrator;
+        this.hasAdvancedDefibrillator = hasAdvancedDefibrillator;
     }
 
-    //Métodos de acesso
-    /**
-     * Devolve a licença associada ao veículo (carro).
-     * 
-     * @return (licença)
-    */
-    public String getLicensePlate(){
+    @Override
+    public String getId() {
+        return this.licensePlate;
+    }
+
+    public String getLicensePlate() {
         return licensePlate;
     }
 
-    /**
-     * Indica se o veículo possui desfibrilhador avançado.
-     * 
-     * @return (false = se tiver desfibrilhador avançado,
-     * true = se não tiver desfibrilhador avançado).
-    */
-    public boolean hasAdvancedDefilibrator(){
-        return advancedDefilibrator;
+    public boolean hasAdvancedDefibrillator() {
+        return hasAdvancedDefibrillator;
     }
 
-    /**
-     * Define o estado do desfibrilhador avançado.
-     * 
-     * @param advancedDefilibrator (novo estado do desfibrilhador).
-     * 
-     * @throws IllegalArgumentException se o desfibrilhador já se encontrar no estado pretendido.
-    */
-    public void setAdvancedDefilibrator(boolean advancedDefilibrator){
-        if(this.advancedDefilibrator = advancedDefilibrator){
-            throw new IllegalArgumentException("O estado do desfibrilhador já se encontra definido com esse valor");
-        }
-
-        this.advancedDefilibrator = advancedDefilibrator;
-    }
-
-    /**
-     * Representação gráfica do carro.
-     */
     @Override
-    public String toString(){
-        return "Matricula: " + getLicensePlate() +
-               "Desfibrilhador Avançado: " + hasAdvancedDefilibrator();
+    public String toString() {
+        String desfibrilhador = hasAdvancedDefibrillator ? "Sim" : "Não";
+        return "VMER [" + licensePlate + "] - Desfibrilhador: " + desfibrilhador + " | " + super.toString();
     }
-
-
-
-
-
-
-
 }
